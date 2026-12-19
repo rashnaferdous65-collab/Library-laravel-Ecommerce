@@ -1,64 +1,136 @@
+
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+
+    <form action="{{ route('register') }}" method="POST">
         @csrf
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
-
-        <!-- Email Address -->
+        {{-- User Name --}}
         <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="text" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-input-label for="name" value="Full Name" />
+
+            <x-text-input
+                id="name"
+                type="text"
+                name="name"
+                class="block mt-1 w-full"
+                :value="old('name', '')"
+                autocomplete="name"
+                autofocus
+                required
+            />
+
+            @error('name')
+                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+            @enderror
         </div>
-     <!-- Phone -->
+
+        {{-- User Email --}}
         <div class="mt-4">
-            <x-input-label for="phone" :value="__('Phone')" />
-            <x-text-input id="phone" class="block mt-1 w-full" type="tel" name="phone" :value="old('phone')" required autocomplete="phone" />
-            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+            <x-input-label for="email" value="Email Address" />
+
+            <x-text-input
+                id="email"
+                type="email"
+                name="email"
+                class="block mt-1 w-full"
+                :value="old('email', '')"
+                autocomplete="username"
+                required
+            />
+
+            @error('email')
+                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+            @enderror
         </div>
 
-          <!-- Address -->
+        {{-- Contact Number --}}
         <div class="mt-4">
-            <x-input-label for="address" :value="__('Address')" />
-            <x-text-input id="address" class="block mt-1 w-full" type="text" name="address" :value="old('address')" required autocomplete="address" />
-            <x-input-error :messages="$errors->get('address')" class="mt-2" />
+            <x-input-label for="phone" value="Phone Number" />
+
+            <x-text-input
+                id="phone"
+                type="tel"
+                name="phone"
+                class="block mt-1 w-full"
+                :value="old('phone', '')"
+                autocomplete="tel"
+                required
+            />
+
+            @error('phone')
+                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+            @enderror
         </div>
-        <!-- Password -->
+
+        {{-- User Address --}}
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+            <x-input-label for="address" value="Address" />
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
+            <x-text-input
+                id="address"
+                type="text"
+                name="address"
+                class="block mt-1 w-full"
+                :value="old('address', '')"
+                autocomplete="street-address"
+                required
+            />
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            @error('address')
+                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+            @enderror
         </div>
 
-        <!-- Confirm Password -->
+        {{-- Create Password --}}
         <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+            <x-input-label for="password" value="Password" />
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
+            <x-text-input
+                id="password"
+                type="password"
+                name="password"
+                class="block mt-1 w-full"
+                autocomplete="new-password"
+                required
+            />
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+            @error('password')
+                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+            @enderror
         </div>
 
+        {{-- Verify Password --}}
+        <div class="mt-4">
+            <x-input-label for="password_confirmation" value="Confirm Password" />
+
+            <x-text-input
+                id="password_confirmation"
+                type="password"
+                name="password_confirmation"
+                class="block mt-1 w-full"
+                autocomplete="new-password"
+                required
+            />
+
+            @error('password_confirmation')
+                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+            @enderror
+        </div>
+
+        {{-- Form Actions --}}
         <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+
+            <a href="{{ route('login') }}"
+               class="text-sm text-gray-600 underline hover:text-gray-900">
+                Already registered?
             </a>
 
             <x-primary-button class="ms-4">
-                {{ __('Register') }}
+                Create Account
             </x-primary-button>
+
         </div>
+
     </form>
+
 </x-guest-layout>
