@@ -242,120 +242,238 @@
             </div>
           </div>
         </section>
-        <section class="margin-bottom-sm">
-          <div class="container-fluid">
-            <div class="row d-flex align-items-stretch">
-              <div class="col-lg-4">
-                <div class="stats-with-chart-1 block">
-                  <div class="title"> <strong class="d-block">Sales Difference</strong><span class="d-block">Lorem ipsum dolor sit</span></div>
-                  <div class="row d-flex align-items-end justify-content-between">
-                    <div class="col-5">
-                      <div class="text"><strong class="d-block dashtext-3">$740</strong><span class="d-block">May 2017</span><small class="d-block">320 Sales</small></div>
+        <!--Section start-->
+       @php
+    $statistics = [
+        [
+            'title' => 'Sales Difference',
+            'subtitle' => 'Monthly sales overview',
+            'amount' => '$740',
+            'amount_class' => 'dashtext-3',
+            'month' => 'May 2017',
+            'sales' => '320 Sales',
+            'chart' => 'salesBarChart1',
+            'column' => 4,
+            'chart_column' => 7,
+            'text_column' => 5
+        ],
+        [
+            'title' => 'Visit Statistics',
+            'subtitle' => 'Website visitor overview',
+            'amount' => '$457',
+            'amount_class' => 'dashtext-1',
+            'month' => 'May 2017',
+            'sales' => '210 Sales',
+            'chart' => 'visitPieChart',
+            'column' => 4,
+            'chart_column' => 8,
+            'text_column' => 4
+        ],
+        [
+            'title' => 'Sales Activities',
+            'subtitle' => 'Current sales performance',
+            'amount' => '80%',
+            'amount_class' => 'dashtext-2',
+            'month' => 'May 2017',
+            'sales' => '+35 Sales',
+            'chart' => 'salesBarChart2',
+            'column' => 4,
+            'chart_column' => 7,
+            'text_column' => 5
+        ]
+    ];
+@endphp
+
+<section class="margin-bottom-sm">
+    <div class="container-fluid">
+        <div class="row d-flex align-items-stretch">
+
+            @foreach($statistics as $stat)
+                <div class="col-lg-{{ $stat['column'] }}">
+                    <div class="stats-with-chart-1 block">
+
+                        <div class="title">
+                            <strong class="d-block">{{ $stat['title'] }}</strong>
+                            <span class="d-block">{{ $stat['subtitle'] }}</span>
+                        </div>
+
+                        <div class="row d-flex align-items-end justify-content-between">
+
+                            <div class="col-{{ $stat['text_column'] }}">
+                                <div class="text">
+                                    <strong class="d-block {{ $stat['amount_class'] }}">
+                                        {{ $stat['amount'] }}
+                                    </strong>
+
+                                    <span class="d-block">{{ $stat['month'] }}</span>
+
+                                    <small class="d-block">{{ $stat['sales'] }}</small>
+                                </div>
+                            </div>
+
+                            <div class="col-{{ $stat['chart_column'] }}">
+                                <div class="bar-chart chart">
+                                    <canvas id="{{ $stat['chart'] }}"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
-                    <div class="col-7">
-                      <div class="bar-chart chart">
-                        <canvas id="salesBarChart1"></canvas>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-              </div>
-              <div class="col-lg-4">   
-                <div class="stats-with-chart-1 block">
-                  <div class="title"> <strong class="d-block">Visit Statistics</strong><span class="d-block">Lorem ipsum dolor sit</span></div>
-                  <div class="row d-flex align-items-end justify-content-between">
-                    <div class="col-4">
-                      <div class="text"><strong class="d-block dashtext-1">$457</strong><span class="d-block">May 2017</span><small class="d-block">210 Sales</small></div>
-                    </div>
-                    <div class="col-8">
-                      <div class="bar-chart chart">
-                        <canvas id="visitPieChart"></canvas>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="stats-with-chart-1 block">
-                  <div class="title"> <strong class="d-block">Sales Activities</strong><span class="d-block">Lorem ipsum dolor sit</span></div>
-                  <div class="row d-flex align-items-end justify-content-between">
-                    <div class="col-5">
-                      <div class="text"><strong class="d-block dashtext-2">80%</strong><span class="d-block">May 2017</span><small class="d-block">+35 Sales</small></div>
-                    </div>
-                    <div class="col-7">
-                      <div class="bar-chart chart">
-                        <canvas id="salesBarChart2"></canvas>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="no-padding-bottom">
-          <div class="container-fluid">
-            <div class="row">
-              <div class="col-lg-6">
+            @endforeach
+
+        </div>
+    </div>
+</section>
+
+
+@php
+    $tasks = [
+        'Complete book information',
+        'Review pending requests',
+        'Update available books',
+        'Check borrowed books',
+        'Manage library members',
+        'Prepare monthly report'
+    ];
+
+    $completedTasks = [1];
+@endphp
+
+<section class="no-padding-bottom">
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-6">
                 <div class="checklist-block block">
-                  <div class="title"><strong>To Do List</strong></div>
-                  <div class="checklist">
-                    <div class="item d-flex align-items-center">
-                      <input type="checkbox" id="input-1" name="input-1" class="checkbox-template">
-                      <label for="input-1">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</label>
+
+                    <div class="title">
+                        <strong>To Do List</strong>
                     </div>
-                    <div class="item d-flex align-items-center">
-                      <input type="checkbox" id="input-2" name="input-2" checked class="checkbox-template">
-                      <label for="input-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</label>
+
+                    <div class="checklist">
+
+                        @foreach($tasks as $index => $task)
+                            <div class="item d-flex align-items-center">
+
+                                <input
+                                    type="checkbox"
+                                    id="task-{{ $index }}"
+                                    name="tasks[]"
+                                    value="{{ $index }}"
+                                    class="checkbox-template"
+                                    {{ in_array($index, $completedTasks) ? 'checked' : '' }}
+                                >
+
+                                <label for="task-{{ $index }}">
+                                    {{ $task }}
+                                </label>
+
+                            </div>
+                        @endforeach
+
                     </div>
-                    <div class="item d-flex align-items-center">
-                      <input type="checkbox" id="input-3" name="input-3" class="checkbox-template">
-                      <label for="input-3">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</label>
-                    </div>
-                    <div class="item d-flex align-items-center">
-                      <input type="checkbox" id="input-4" name="input-4" class="checkbox-template">
-                      <label for="input-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</label>
-                    </div>
-                    <div class="item d-flex align-items-center">
-                      <input type="checkbox" id="input-5" name="input-5" class="checkbox-template">
-                      <label for="input-5">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</label>
-                    </div>
-                    <div class="item d-flex align-items-center">
-                      <input type="checkbox" id="input-6" name="input-6" class="checkbox-template">
-                      <label for="input-6">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</label>
-                    </div>
-                  </div>
                 </div>
-              </div>
-              <div class="col-lg-6">                                           
-                <div class="messages-block block">
-                  <div class="title"><strong>New Messages</strong></div>
-                  <div class="messages"><a href="#" class="message d-flex align-items-center">
-                      <div class="profile"><img src="img/avatar-3.jpg" alt="..." class="img-fluid">
-                        <div class="status online"></div>
-                      </div>
-                      <div class="content">   <strong class="d-block">Nadia Halsey</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">9:30am</small></div></a><a href="#" class="message d-flex align-items-center">
-                      <div class="profile"><img src="img/avatar-2.jpg" alt="..." class="img-fluid">
-                        <div class="status away"></div>
-                      </div>
-                      <div class="content">   <strong class="d-block">Peter Ramsy</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">7:40am</small></div></a><a href="#" class="message d-flex align-items-center">
-                      <div class="profile"><img src="img/avatar-1.jpg" alt="..." class="img-fluid">
-                        <div class="status busy"></div>
-                      </div>
-                      <div class="content">   <strong class="d-block">Sam Kaheil</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">6:55am</small></div></a><a href="#" class="message d-flex align-items-center">
-                      <div class="profile"><img src="img/avatar-5.jpg" alt="..." class="img-fluid">
-                        <div class="status offline"></div>
-                      </div>
-                      <div class="content">   <strong class="d-block">Sara Wood</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">10:30pm</small></div></a><a href="#" class="message d-flex align-items-center">
-                      <div class="profile"><img src="img/avatar-1.jpg" alt="..." class="img-fluid">
-                        <div class="status online"></div>
-                      </div>
-                      <div class="content">   <strong class="d-block">Nader Magdy</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">9:47pm</small></div></a></div>
-                </div>
-              </div>
             </div>
-          </div>
-        </section>
+
+
+            @php
+                $messages = [
+                    [
+                        'name' => 'Nadia Halsey',
+                        'message' => 'Your book request has been received.',
+                        'time' => '9:30am',
+                        'avatar' => 'img/avatar-3.jpg',
+                        'status' => 'online'
+                    ],
+                    [
+                        'name' => 'Peter Ramsy',
+                        'message' => 'Please check the latest updates.',
+                        'time' => '7:40am',
+                        'avatar' => 'img/avatar-2.jpg',
+                        'status' => 'away'
+                    ],
+                    [
+                        'name' => 'Sam Kaheil',
+                        'message' => 'A new book has been added.',
+                        'time' => '6:55am',
+                        'avatar' => 'img/avatar-1.jpg',
+                        'status' => 'busy'
+                    ],
+                    [
+                        'name' => 'Sara Wood',
+                        'message' => 'Thank you for your response.',
+                        'time' => '10:30pm',
+                        'avatar' => 'img/avatar-5.jpg',
+                        'status' => 'offline'
+                    ],
+                    [
+                        'name' => 'Nader Magdy',
+                        'message' => 'Please review my information.',
+                        'time' => '9:47pm',
+                        'avatar' => 'img/avatar-1.jpg',
+                        'status' => 'online'
+                    ]
+                ];
+            @endphp
+
+            <div class="col-lg-6">
+                <div class="messages-block block">
+
+                    <div class="title">
+                        <strong>New Messages</strong>
+                    </div>
+
+                    <div class="messages">
+
+                        @forelse($messages as $message)
+
+                            <a href="#" class="message d-flex align-items-center">
+
+                                <div class="profile">
+
+                                    <img
+                                        src="{{ asset($message['avatar']) }}"
+                                        alt="{{ $message['name'] }}"
+                                        class="img-fluid"
+                                    >
+
+                                    <div class="status {{ $message['status'] }}"></div>
+
+                                </div>
+
+                                <div class="content">
+
+                                    <strong class="d-block">
+                                        {{ $message['name'] }}
+                                    </strong>
+
+                                    <span class="d-block">
+                                        {{ $message['message'] }}
+                                    </span>
+
+                                    <small class="date d-block">
+                                        {{ $message['time'] }}
+                                    </small>
+
+                                </div>
+
+                            </a>
+
+                        @empty
+
+                            <p>No new messages available.</p>
+
+                        @endforelse
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+          <!--Section end-->
         <section>
           <div class="container-fluid">
             <div class="row">
